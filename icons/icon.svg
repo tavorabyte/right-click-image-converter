@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Dark navy background -->
+  <rect width="128" height="128" rx="14" fill="#161728"/>
+
+  <!-- Image-frame border (white outline) -->
+  <rect x="16" y="16" width="96" height="80" rx="6"
+        fill="none" stroke="#ffffff" stroke-width="6"/>
+
+  <!-- Download arrow inside the frame -->
+  <!-- Stem: thin vertical bar, top-centre of frame interior -->
+  <rect x="60" y="28" width="8" height="38" rx="3" fill="#ffffff"/>
+  <!-- Arrowhead: triangle pointing downward -->
+  <polygon points="64,82 44,60 84,60" fill="#ffffff"/>
+</svg>

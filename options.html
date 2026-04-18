@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Right-Click Image Converter — Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f2f2f7;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    header img { width: 40px; height: 40px; border-radius: 8px; }
+
+    header h1 { font-size: 18px; font-weight: 700; color: #111; line-height: 1.2; }
+    header p  { font-size: 12px; color: #888; margin-top: 3px; }
+
+    /* Section card */
+    .section {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 1px rgba(0,0,0,0.04);
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #8e8e93;
+      padding: 14px 18px 10px;
+    }
+
+    /* Option row */
+    .option {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      border-top: 1px solid #f0f0f5;
+    }
+
+    .option-text { flex: 1; min-width: 0; }
+
+    .option-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111;
+      line-height: 1.3;
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: #8e8e93;
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    .option-desc strong { color: #555; font-weight: 600; }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: #d1d1d6;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.18s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+
+    .toggle input:checked + .toggle-track { background: #2563eb; }
+    .toggle input:checked + .toggle-track::after { transform: translateX(18px); }
+
+    .toggle input:focus-visible + .toggle-track {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    /* Saved indicator */
+    .saved-bar {
+      text-align: center;
+      font-size: 12px;
+      color: #2563eb;
+      margin-top: 16px;
+      height: 20px;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .saved-bar.visible { opacity: 1; }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #c0c0c5;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <img src="icons/icon48.png" alt="">
+      <div>
+        <h1>Right-Click Image Converter</h1>
+        <p>Settings are saved automatically as you change them.</p>
+      </div>
+    </header>
+
+    <div class="section">
+      <div class="section-title">Behaviour</div>
+
+      <div class="option">
+        <div class="option-text">
+          <div class="option-label">Always show Save As dialog</div>
+          <div class="option-desc">
+            Prompt for a save location each time. When off, images go straight to your default Downloads folder — faster for bulk saving.
+          </div>
+        </div>
+        <label class="toggle" aria-label="Always show Save As dialog">
+          <input type="checkbox" id="saveAs">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="option">
+        <div class="option-text">
+          <div class="option-label">Force menu on restricted sites</div>
+          <div class="option-desc">
+            Hold <strong>Shift</strong> while right-clicking to bypass sites that disable the context menu (e.g. 500px, Getty Images). The menu will appear as normal.
+          </div>
+        </div>
+        <label class="toggle" aria-label="Force menu on restricted sites">
+          <input type="checkbox" id="forceMenu">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Advanced</div>
+
+      <div class="option">
+        <div class="option-text">
+          <div class="option-label">Detect images behind links</div>
+          <div class="option-desc">
+            Enables detection of images used as link backgrounds or hidden behind transparent overlays (e.g. Pinterest, some news sites).
+            <br><br>
+            <strong>Off by default.</strong> When enabled, "Save image as…" will appear on <em>every</em> right-clicked link — even plain text links — because the extension cannot know in advance whether a link contains an image.
+          </div>
+        </div>
+        <label class="toggle" aria-label="Detect images behind links">
+          <input type="checkbox" id="showOnLinks">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="saved-bar" id="savedBar">Settings saved</div>
+
+    <footer>Right-Click Image Converter &mdash; v2.0</footer>
+
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
